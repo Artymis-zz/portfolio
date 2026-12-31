@@ -48,6 +48,13 @@ dialog{border:0;border-radius:7px;width:min(900px,calc(100% - 30px));max-height:
 .about{align-items:center}.about-portrait{width:min(100%,295px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:4px;margin-top:25px}
 @media(max-width:680px){.about-portrait{width:min(100%,265px);margin-top:20px;margin-bottom:5px}}
 
+/* Feature the three original landscape compositions without thumbnail cropping. */
+.project-tboi,.project-collection{grid-column:1/-1}
+.project-wide .project-image.tboi-pair{height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#252825;align-items:stretch}
+.project-image.tboi-pair img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block}
+.project-button:hover .project-image.tboi-pair img{transform:none}
+@media(max-width:680px){.project-wide .project-image.tboi-pair{grid-template-columns:1fr;gap:4px}}
+
 </style>
 </head>
 <body>
@@ -126,7 +133,17 @@ dialog{border:0;border-radius:7px;width:min(900px,calc(100% - 30px));max-height:
           <div class="project-caption"><div><h3>Empty Mind</h3><p>Hand-drawn animation study</p></div><span class="open-label">View project</span></div>
         </button>
       </article>
-      <article class="project project-wide" data-category="illustration">
+      <article class="project project-wide project-tboi" data-category="graphic illustration">
+        <button class="project-button" data-project="tboi" aria-label="View The Binding of Isaac, three fan illustrations">
+          <div class="project-image tboi-pair">
+            <img data-asset="tboi-balanced.png" alt="You Feel Very Balanced, geometric yin-yang composition with contrasting figures" loading="lazy" width="3840" height="2160">
+            <img data-asset="tboi-revelation.png" alt="Isaac's Revelation, an atmospheric illustration with golden light and blurred foreground shapes" loading="lazy" width="1920" height="1080">
+            <img data-asset="tboi-repent.png" alt="Repent, monochrome action composition with dramatic foreground perspective and motion blur" loading="lazy" width="1920" height="1080">
+          </div>
+          <div class="project-caption"><div><h3>The Binding of Isaac — visual studies</h3><p>Conceptual illustration · Cinematic composition · Fan art</p></div><span class="open-label">View project</span></div>
+        </button>
+      </article>
+      <article class="project project-wide project-collection" data-category="illustration">
         <button class="project-button" data-project="character" aria-label="View character illustration gallery">
           <div class="project-image character-grid">
             <img data-asset="venti.jpg" alt="Digital fan illustration of Venti from Genshin Impact" loading="lazy">
@@ -223,7 +240,7 @@ dialog{border:0;border-radius:7px;width:min(900px,calc(100% - 30px));max-height:
   <div class="dialog-main" id="dialog-main"></div>
 </dialog>
 <script>
-const ASSET_MAP={"about-lucas.jpg":"assets/about-lucas.jpg","beach.jpg":"assets/beach.jpg","empty-mind-poster.png":"assets/empty-mind-poster.png","empty-mind-study.mp4":"assets/empty-mind-study.mp4","geography-type.jpg":"assets/geography-type.jpg","ink-portrait.jpg":"assets/ink-portrait.jpg","jump-poster.png":"assets/jump-poster.png","jump.mp4":"assets/jump.mp4","justice-type.jpg":"assets/justice-type.jpg","peppercorn-portrait.jpg":"assets/peppercorn-portrait.jpg","peppercorn-process.jpg":"assets/peppercorn-process.jpg","peppercorn-sheet.jpg":"assets/peppercorn-sheet.jpg","photo-cafe-display.jpg":"assets/photo-cafe-display.jpg","photo-christmas-dog.jpg":"assets/photo-christmas-dog.jpg","photo-christmas-tree.jpg":"assets/photo-christmas-tree.jpg","photo-city-skyline.jpg":"assets/photo-city-skyline.jpg","photo-cooking.jpg":"assets/photo-cooking.jpg","photo-event-candid.jpg":"assets/photo-event-candid.jpg","photo-event-detail.jpg":"assets/photo-event-detail.jpg","photo-event-gathering.jpg":"assets/photo-event-gathering.jpg","photo-event-outdoors.jpg":"assets/photo-event-outdoors.jpg","photo-event-table.jpg":"assets/photo-event-table.jpg","photo-festive-detail.jpg":"assets/photo-festive-detail.jpg","photo-festive-plush.jpg":"assets/photo-festive-plush.jpg","photo-fragrance-shelf.jpg":"assets/photo-fragrance-shelf.jpg","photo-fragrance.jpg":"assets/photo-fragrance.jpg","photo-garden-flowers.jpg":"assets/photo-garden-flowers.jpg","photo-guitars.jpg":"assets/photo-guitars.jpg","photo-harbour.jpg":"assets/photo-harbour.jpg","photo-matcha-pastry.jpg":"assets/photo-matcha-pastry.jpg","photo-miniature-storefront.jpg":"assets/photo-miniature-storefront.jpg","photo-neon-reflections.jpg":"assets/photo-neon-reflections.jpg","photo-rain-reflections.jpg":"assets/photo-rain-reflections.jpg","photo-seashell.jpg":"assets/photo-seashell.jpg","photo-shoreline.jpg":"assets/photo-shoreline.jpg","pomni.jpg":"assets/pomni.jpg","sailor-moon-redraw.jpg":"assets/sailor-moon-redraw.jpg","street-study.jpg":"assets/street-study.jpg","sunset-birds.jpg":"assets/sunset-birds.jpg","sunset-dark.jpg":"assets/sunset-dark.jpg","sunset-orange.jpg":"assets/sunset-orange.jpg","venti.jpg":"assets/venti.jpg"};
+const ASSET_MAP={"about-lucas.jpg":"assets/about-lucas.jpg","beach.jpg":"assets/beach.jpg","empty-mind-poster.png":"assets/empty-mind-poster.png","empty-mind-study.mp4":"assets/empty-mind-study.mp4","geography-type.jpg":"assets/geography-type.jpg","ink-portrait.jpg":"assets/ink-portrait.jpg","jump-poster.png":"assets/jump-poster.png","jump.mp4":"assets/jump.mp4","justice-type.jpg":"assets/justice-type.jpg","peppercorn-portrait.jpg":"assets/peppercorn-portrait.jpg","peppercorn-process.jpg":"assets/peppercorn-process.jpg","peppercorn-sheet.jpg":"assets/peppercorn-sheet.jpg","photo-cafe-display.jpg":"assets/photo-cafe-display.jpg","photo-christmas-dog.jpg":"assets/photo-christmas-dog.jpg","photo-christmas-tree.jpg":"assets/photo-christmas-tree.jpg","photo-city-skyline.jpg":"assets/photo-city-skyline.jpg","photo-cooking.jpg":"assets/photo-cooking.jpg","photo-event-candid.jpg":"assets/photo-event-candid.jpg","photo-event-detail.jpg":"assets/photo-event-detail.jpg","photo-event-gathering.jpg":"assets/photo-event-gathering.jpg","photo-event-outdoors.jpg":"assets/photo-event-outdoors.jpg","photo-event-table.jpg":"assets/photo-event-table.jpg","photo-festive-detail.jpg":"assets/photo-festive-detail.jpg","photo-festive-plush.jpg":"assets/photo-festive-plush.jpg","photo-fragrance-shelf.jpg":"assets/photo-fragrance-shelf.jpg","photo-fragrance.jpg":"assets/photo-fragrance.jpg","photo-garden-flowers.jpg":"assets/photo-garden-flowers.jpg","photo-guitars.jpg":"assets/photo-guitars.jpg","photo-harbour.jpg":"assets/photo-harbour.jpg","photo-matcha-pastry.jpg":"assets/photo-matcha-pastry.jpg","photo-miniature-storefront.jpg":"assets/photo-miniature-storefront.jpg","photo-neon-reflections.jpg":"assets/photo-neon-reflections.jpg","photo-rain-reflections.jpg":"assets/photo-rain-reflections.jpg","photo-seashell.jpg":"assets/photo-seashell.jpg","photo-shoreline.jpg":"assets/photo-shoreline.jpg","pomni.jpg":"assets/pomni.jpg","sailor-moon-redraw.jpg":"assets/sailor-moon-redraw.jpg","street-study.jpg":"assets/street-study.jpg","sunset-birds.jpg":"assets/sunset-birds.jpg","sunset-dark.jpg":"assets/sunset-dark.jpg","sunset-orange.jpg":"assets/sunset-orange.jpg","tboi-balanced.png":"assets/tboi-balanced.png","tboi-repent.png":"assets/tboi-repent.png","tboi-revelation.png":"assets/tboi-revelation.png","venti.jpg":"assets/venti.jpg"};
 
 const assetURL=file=>ASSET_MAP[file];
 function resolveMedia(root=document){root.querySelectorAll('[data-asset]').forEach(el=>{el.src=assetURL(el.dataset.asset);el.removeAttribute('data-asset')});root.querySelectorAll('[data-poster]').forEach(el=>{el.poster=assetURL(el.dataset.poster);el.removeAttribute('data-poster')});}
@@ -266,6 +283,12 @@ photography:{
   {title:'Christmas & festive details', photos:[['photo-christmas-dog.jpg','A festive little companion'],['photo-christmas-tree.jpg','Christmas tree and miniature decorations'],['photo-festive-detail.jpg','Festive details'],['photo-festive-plush.jpg','A little holiday character']]},
   {title:'Everyday observations', photos:[['photo-garden-flowers.jpg','Garden in bloom'],['photo-cooking.jpg','At work in the kitchen'],['photo-seashell.jpg','Small things at the shoreline']]}
  ]
+},
+tboi:{
+ title:'The Binding of Isaac — visual studies',
+ intro:'Three personal fan illustrations inspired by The Binding of Isaac. You Feel Very Balanced explores duality through yin-yang symbolism, geometric shapes and a restrained colour palette. Isaac’s Revelation uses layered highlights, soft foreground shapes and a muted palette to create a cinematic atmosphere. Repent uses dramatic scale, directional blur and a monochrome palette to explore motion and depth.',
+ photos:[['tboi-balanced.png','You Feel Very Balanced — conceptual composition and visual symbolism','full'],['tboi-revelation.png','Isaac’s Revelation — atmospheric lighting and visual storytelling','full'],['tboi-repent.png','Repent — dynamic composition and motion study','full']],
+ body:'<p class="case-note">Unofficial fan illustrations inspired by The Binding of Isaac.</p>'
 },
 character:{
  title:'Character studies',
